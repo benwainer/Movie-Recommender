@@ -151,6 +151,6 @@ CREATE TABLE preferences (
   key TEXT PRIMARY KEY,
   value TEXT
 );
-```
+
 
 > **Note:** The `.gitignore` excludes `.env`, `movies.db`, and `node_modules`. Never commit your TMDB token.
