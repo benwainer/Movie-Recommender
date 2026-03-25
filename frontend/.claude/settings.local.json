@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Ben/Documents/CS/movie recomender/backend/**)",
+      "Bash(node -e \"const db = require\\(''./db.js''\\); const row = db.get\\(\"\"SELECT title, genre, tone FROM movies WHERE title LIKE ''%Catch Me%''\"\"\\); console.log\\(row\\);\")",
+      "Bash(node -e \"const {getDb} = require\\(''./db.js''\\); const db = getDb\\(\\); const row = db.prepare\\(\"\"SELECT title, genre, tone FROM movies WHERE title LIKE ''%Catch Me%''\"\"\\).get\\(\\); console.log\\(row\\);\")"
+    ]
+  }
+}

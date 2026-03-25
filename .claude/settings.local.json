@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-Content \"C:\\\\Users\\\\Ben\\\\.claude\\\\projects\\\\C--Users-Ben-Documents-CS-movie-recomender\\\\276eefc7-2976-44a8-a8a3-c4009c954325\\\\tool-results\\\\bll1mplrx.txt\")",
+      "Bash(Select-Object -Last 60)"
+    ]
+  }
+}
