@@ -153,16 +153,4 @@ CREATE TABLE preferences (
 );
 ```
 
----
-
-## Deploying to GitHub
-
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git remote add origin https://github.com/YOUR_USERNAME/movie-recommender.git
-git push -u origin main
-```
-
 > **Note:** The `.gitignore` excludes `.env`, `movies.db`, and `node_modules`. Never commit your TMDB token.
