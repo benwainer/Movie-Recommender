@@ -51,7 +51,12 @@ function initSchema() {
       age_rating       TEXT,
       age_rating_order INTEGER DEFAULT 99,
       tone             TEXT DEFAULT 'pure',
-      secondary_genre  TEXT
+      secondary_genre  TEXT,
+      director TEXT,
+      actor1   TEXT,
+      actor2   TEXT,
+      actor3   TEXT,
+      actor4   TEXT
     );
 
     CREATE TABLE IF NOT EXISTS subgenres (
@@ -93,6 +98,18 @@ function initSchema() {
       value TEXT
     );
 
+    CREATE TABLE IF NOT EXISTS movie_collections (
+      id               INTEGER PRIMARY KEY AUTOINCREMENT,
+      movie_id         INTEGER NOT NULL,
+      collection_id    INTEGER NOT NULL,
+      collection_name  TEXT NOT NULL,
+      part_number      INTEGER NOT NULL,
+      FOREIGN KEY (movie_id) REFERENCES movies(id)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_collections_movie ON movie_collections(movie_id);
+    CREATE INDEX IF NOT EXISTS idx_collections_id ON movie_collections(collection_id);
+
     CREATE INDEX IF NOT EXISTS idx_movies_genre      ON movies(genre);
     CREATE INDEX IF NOT EXISTS idx_movies_year       ON movies(year);
     CREATE INDEX IF NOT EXISTS idx_movies_country    ON movies(country);
@@ -118,6 +135,11 @@ function runMigrations() {
     "ALTER TABLE movies ADD COLUMN age_rating_order INTEGER DEFAULT 99",
     "ALTER TABLE movies ADD COLUMN tone TEXT DEFAULT 'pure'",
     "ALTER TABLE movies ADD COLUMN secondary_genre TEXT",
+    "ALTER TABLE movies ADD COLUMN director TEXT",
+    "ALTER TABLE movies ADD COLUMN actor1 TEXT",
+    "ALTER TABLE movies ADD COLUMN actor2 TEXT",
+    "ALTER TABLE movies ADD COLUMN actor3 TEXT",
+    "ALTER TABLE movies ADD COLUMN actor4 TEXT",
   ];
 
   migrations.forEach(sql => {

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import LoginPage     from './pages/LoginPage';
 import CommunityPage from './pages/CommunityPage';
+import AgentPage     from './pages/AgentPage';
 import FilterBar     from './components/FilterBar';
 import MovieCard     from './components/MovieCard';
 import HistoryPanel  from './components/HistoryPanel';
@@ -288,6 +289,7 @@ export default function App() {
           <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, color: 'var(--text)' }}>🎬 Movie Recommender</span>
           <button style={navBtnStyle(page === 'home')}      onClick={() => setPage('home')}>Home</button>
           <button style={navBtnStyle(page === 'community')} onClick={() => setPage('community')}>Community</button>
+          <button style={navBtnStyle(page === 'agent')}     onClick={() => setPage('agent')}>AI Assistant</button>
         </div>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <span style={{ fontSize: 13, color: 'var(--text2)' }}>@{user.username}</span>
@@ -306,8 +308,8 @@ export default function App() {
         </div>
       </div>
 
-      {page === 'community'
-        ? <CommunityPage currentUser={user} />
+      {page === 'community' ? <CommunityPage currentUser={user} />
+        : page === 'agent'   ? <AgentPage currentUser={user} />
         : <MainApp />
       }
     </div>

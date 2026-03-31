@@ -16,10 +16,12 @@ async function start() {
   const moviesRouter              = require('./routes/movies');
   const { router: authRouter }    = require('./routes/auth');
   const communityRouter           = require('./routes/community');
+  const agentRouter               = require('./routes/agent');
 
   app.use('/api/movies',    moviesRouter);
   app.use('/api/auth',      authRouter);
   app.use('/api/community', communityRouter);
+  app.use('/api/agent',     agentRouter);
   app.use('/api',           moviesRouter); // keep existing /api routes working
 
   app.get('/health', (req, res) => res.json({ status: 'ok' }));

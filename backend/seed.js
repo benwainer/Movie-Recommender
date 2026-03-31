@@ -116,6 +116,8 @@ function classifyGenre(omdbGenreString, tmdbId) {
 
   // Step 12b: Adventure + Fantasy → Action (LOTR, Narnia, Thor, Hobbit)
   if (has('Adventure') && has('Fantasy') && !has('Comedy')) return buildResult('action');
+  //step 12c: Western=Action
+  if (has('Western'))    return buildResult('action');
 
   // Step 13: Drama
   if (has('Drama')) return buildResult('drama');
@@ -127,7 +129,7 @@ function classifyGenre(omdbGenreString, tmdbId) {
   if (has('Family')) return buildResult('comedy');
 
   // Step 16: Fallback for setting-only genre tags
-  if (has('Western'))    return buildResult('action'); // Leone westerns → Action
+   // Leone westerns → Action
   if (has('Sci-Fi') || has('Fantasy') || has('Adventure')) return buildResult('drama'); // 2001 → Drama
 
   return null;
@@ -253,6 +255,17 @@ async function fetchFullMovieData(tmdbId) {
 
     if (!imdbRating || imdbVotes < MIN_IMDB_VOTES) return null;
 
+    const director = omdb.Director && omdb.Director !== 'N/A' ? omdb.Director.trim() : null;
+
+    const actorsList = omdb.Actors && omdb.Actors !== 'N/A'
+      ? omdb.Actors.split(',').map(a => a.trim())
+      : [];
+
+    const actor1 = actorsList[0] || null;
+    const actor2 = actorsList[1] || null;
+    const actor3 = actorsList[2] || null;
+    const actor4 = actorsList[3] || null;
+
     // ── Genre from IMDB ──────────────────────────────────────────────────────
     const { primary, tone, secondary, subgenres } = parseImdbGenres(omdb.Genre, tmdbId);
 
@@ -296,6 +309,7 @@ async function fetchFullMovieData(tmdbId) {
       collectionId, collectionOrder,
       streamingNames,
       ageRating, ageRatingOrder,
+      director, actor1, actor2, actor3, actor4,
     };
 
   } catch (e) {
@@ -349,8 +363,8 @@ async function seedGenre(db, genreName, genreId) {
           INSERT OR IGNORE INTO movies
             (tmdb_id, title, genre, year, runtime, imdb_rating, vote_count,
              popularity, country, overview, poster_path, age_rating, age_rating_order,
-             tone, secondary_genre)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             tone, secondary_genre, director, actor1, actor2, actor3, actor4)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `, [
           movie.id, movie.title, finalGenre, year,
           details.runtime, details.imdbRating, details.imdbVotes,
@@ -362,6 +376,11 @@ async function seedGenre(db, genreName, genreId) {
           details.ageRatingOrder,
           details.tone || 'pure',
           details.secondary || null,
+          details.director || null,
+          details.actor1 || null,
+          details.actor2 || null,
+          details.actor3 || null,
+          details.actor4 || null,
         ]);
 
         if (result.changes > 0) {
