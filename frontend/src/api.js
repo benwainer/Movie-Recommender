@@ -81,10 +81,13 @@ export async function getUserProfile(username) {
 }
 
 // ── Movie recommendation ──────────────────────────────────────────────────────
-export async function getRecommendation(genre, fromYear, subgenre, maxRating) {
+export async function getRecommendation(genre, fromYear, subgenre, maxRating, streamingFilter = []) {
   let url = `${BASE}/recommend?genre=${encodeURIComponent(genre)}&fromYear=${fromYear}`;
   if (subgenre && subgenre !== 'all') url += `&subgenre=${encodeURIComponent(subgenre)}`;
   if (maxRating && maxRating !== 'all') url += `&maxRating=${encodeURIComponent(maxRating)}`;
+  if (streamingFilter.length > 0) {
+    url += `&streamingFilter=${streamingFilter.map(encodeURIComponent).join(',')}`;
+  }
   const res = await fetch(url, { headers: { ...getAuthHeaders() } });
   if (!res.ok) throw new Error('Failed to fetch recommendation');
   return res.json();

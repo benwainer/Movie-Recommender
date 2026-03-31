@@ -6,6 +6,21 @@ const { authenticateToken } = require('./auth');
 // Israeli rating order — used for "max rating" filtering
 const IL_RATING_ORDER = { 'הכל': 1, 'PG': 2, '12': 3, '15': 4, '18': 5 };
 
+const STREAMING_GROUPS = {
+  'Netflix':           'Netflix%',
+  'Disney Plus':       'Disney Plus',
+  'Amazon Prime':      'Amazon Prime Video%',
+  'HBO Max':           'HBO Max%',
+  'Apple TV+':         'Apple TV%',
+  'Hulu':              'Hulu',
+  'Paramount+':        'Paramount%',
+  'Peacock':           'Peacock%',
+  'Starz':             'Starz%',
+  'MUBI':              'MUBI%',
+  'Shudder':           'Shudder%',
+  'Criterion Channel': 'Criterion Channel',
+};
+
 // ── GET /api/recommend ────────────────────────────────────────────────────────
 router.get('/recommend', authenticateToken, async (req, res) => {
   const db = await getDb();
@@ -50,6 +65,21 @@ router.get('/recommend', authenticateToken, async (req, res) => {
       OR NOT EXISTS (SELECT 1 FROM streaming_providers sp2 WHERE sp2.movie_id = m.id)
     )`);
     params.push(...blockedStreaming);
+  }
+
+  const streamingFilter = req.query.streamingFilter
+    ? req.query.streamingFilter.split(',').map(s => s.trim()).filter(Boolean)
+    : [];
+
+  if (streamingFilter.length > 0) {
+    const validKeys = streamingFilter.filter(k => STREAMING_GROUPS[k]);
+    if (validKeys.length > 0) {
+      const likeClauses = validKeys.map(() =>
+        `EXISTS (SELECT 1 FROM streaming_providers sp WHERE sp.movie_id = m.id AND sp.provider_name LIKE ?)`
+      ).join(' OR ');
+      conditions.push(`(${likeClauses})`);
+      validKeys.forEach(k => params.push(STREAMING_GROUPS[k]));
+    }
   }
 
   if (blockedSubgenres.length > 0) {

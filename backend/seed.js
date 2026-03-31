@@ -363,8 +363,8 @@ async function seedGenre(db, genreName, genreId) {
           INSERT OR IGNORE INTO movies
             (tmdb_id, title, genre, year, runtime, imdb_rating, vote_count,
              popularity, country, overview, poster_path, age_rating, age_rating_order,
-             tone, secondary_genre, director, actor1, actor2, actor3, actor4)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             tone, secondary_genre, director, actor1, actor2, actor3, actor4,collection_id, collection_order)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)
         `, [
           movie.id, movie.title, finalGenre, year,
           details.runtime, details.imdbRating, details.imdbVotes,
@@ -381,6 +381,8 @@ async function seedGenre(db, genreName, genreId) {
           details.actor2 || null,
           details.actor3 || null,
           details.actor4 || null,
+          details.collectionId || null,    // ← add these two
+          details.collectionOrder || null, 
         ]);
 
         if (result.changes > 0) {

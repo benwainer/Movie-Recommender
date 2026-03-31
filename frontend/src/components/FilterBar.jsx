@@ -11,6 +11,21 @@ const GENRES = [
   'thriller',
 ];
 
+const STREAMING_SERVICES = [
+  'Netflix',
+  'Disney Plus',
+  'Amazon Prime',
+  'HBO Max',
+  'Apple TV+',
+  'Hulu',
+  'Paramount+',
+  'Peacock',
+  'Starz',
+  'MUBI',
+  'Shudder',
+  'Criterion Channel',
+];
+
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function FilterBar({
@@ -25,6 +40,7 @@ export default function FilterBar({
   blockedSubgenres, onUnblockSubgenre,
   onClearRuntime,
   historyCount, onOpenHistory,
+  streamingFilter, setStreamingFilter,
 }) {
   const [availableSubgenres, setAvailableSubgenres] = useState([]);
   const [loadingSubgenres, setLoadingSubgenres] = useState(false);
@@ -106,6 +122,38 @@ export default function FilterBar({
           <option value="15">15+</option>
           <option value="18">18+</option>
         </select>
+      </div>
+
+      {/* Streaming */}
+      <div className="filter-group">
+        <div className="filter-group__label">Streaming</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {STREAMING_SERVICES.map(service => {
+            const active = streamingFilter.includes(service);
+            return (
+              <label key={service} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13, color: active ? 'var(--text)' : 'var(--text2)' }}>
+                <input
+                  type="checkbox"
+                  checked={active}
+                  onChange={() =>
+                    setStreamingFilter(prev =>
+                      active ? prev.filter(s => s !== service) : [...prev, service]
+                    )
+                  }
+                />
+                {service}
+              </label>
+            );
+          })}
+          {streamingFilter.length > 0 && (
+            <button
+              onClick={() => setStreamingFilter([])}
+              style={{ marginTop: 4, background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', fontSize: 12, textAlign: 'left', padding: 0 }}
+            >
+              Clear
+            </button>
+          )}
+        </div>
       </div>
 
       {/* CTA */}

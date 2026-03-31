@@ -28,6 +28,8 @@ function MainApp() {
   const [noMore, setNoMore]     = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
 
+  const [streamingFilter, setStreamingFilter] = useState([]);
+
   const [maxRuntime,       setMaxRuntime]       = useState(null);
   const [blockedCountries, setBlockedCountries] = useState([]);
   const [blockedStreaming,  setBlockedStreaming] = useState([]);
@@ -52,7 +54,7 @@ function MainApp() {
   const handleSearch = useCallback(async () => {
     setLoading(true); setError(null); setNoMore(false); setPinnedMovie(null);
     try {
-      const data = await getRecommendation(genre, fromYear, subgenre, maxRating);
+      const data = await getRecommendation(genre, fromYear, subgenre, maxRating, streamingFilter);
       if (!data.movie) {
         setNoMore(true); setMovie(null); setSequelWarning(null);
       } else {
@@ -67,7 +69,7 @@ function MainApp() {
     } catch (e) {
       setError('Could not connect to the backend. Is the server running?');
     } finally { setLoading(false); }
-  }, [genre, fromYear, subgenre, maxRating]);
+  }, [genre, fromYear, subgenre, maxRating, streamingFilter]);
 
   const handleWatched = async (id) => { setLoading(true); await markWatched(id); await refreshHistory(); await handleSearch(); };
   const handleSkip    = async (id) => { setLoading(true); await markSkip(id);    await refreshHistory(); await handleSearch(); };
@@ -146,6 +148,8 @@ function MainApp() {
         onClearRuntime={handleClearRuntime}
         historyCount={history.length}
         onOpenHistory={() => setHistoryOpen(true)}
+        streamingFilter={streamingFilter}
+        setStreamingFilter={setStreamingFilter}
       />
 
       <div className="main-content">
